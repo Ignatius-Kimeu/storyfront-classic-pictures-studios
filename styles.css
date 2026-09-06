@@ -34,7 +34,7 @@ body{
   font-weight:300;font-size:clamp(1rem,.96rem + .2vw,1.06rem);line-height:1.72;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
@@ -91,7 +91,15 @@ p:last-child{margin-bottom:0}
   position:fixed;inset:0;z-index:300;background:var(--ink);
   display:grid;place-items:center;transition:opacity .55s var(--ease),visibility .55s;
 }
-#splash img{width:min(46vw,190px);opacity:0;animation:splashIn .8s var(--ease-out) forwards}
+#splash .splash-lock{
+  display:flex;flex-direction:column;align-items:center;gap:1.05rem;
+  opacity:0;animation:splashIn .8s var(--ease-out) forwards;
+}
+#splash .splash-lock svg{width:min(27vw,106px);height:auto;flex:none}
+#splash .brand-txt{align-items:center}
+/* text-indent cancels the trailing space letter-spacing adds, so the centring is true */
+#splash .brand-main{font-size:clamp(2rem,9.6vw,2.5rem);letter-spacing:.24em;text-indent:.24em}
+#splash .brand-sub{font-size:clamp(.8rem,3.7vw,1rem);letter-spacing:.34em;text-indent:.34em;margin-top:.5rem}
 #splash.gone{opacity:0;visibility:hidden}
 @keyframes splashIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 
